@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+profile/profile.md
+profile/answer_bank.md
+data/*
+!data/.gitkeep
+out/
+*.pdf
+.env
+.env.*
+*.aux
+*.log
+*.out
+*.synctex.gz

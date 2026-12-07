@@ -1,0 +1,67 @@
+% One-page resume template for resume-tailor.
+% Build with scripts/fit_page.py (it defines the spacing macros below).
+% Defaults let you also compile it directly with pdflatex.
+\providecommand{\FS}{9.75pt}\providecommand{\FSL}{11.5pt}
+\providecommand{\LINESPREAD}{1.0}\providecommand{\SECBEFORE}{6pt}
+\providecommand{\SECAFTER}{2pt}\providecommand{\ITEMSEP}{0.5pt}
+\providecommand{\BFILL}{0pt}
+\documentclass[letterpaper,10pt]{article}
+\usepackage[left=0.45in,right=0.45in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\hypersetup{pdftitle={[FULL NAME] Resume},pdfauthor={[FULL NAME]}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{\LINESPREAD}
+\titleformat{\section}{\bfseries\normalsize\uppercase}{}{0pt}{}[\vspace{-9pt}\rule{\linewidth}{0.5pt}\vspace{-4pt}]
+\titlespacing*{\section}{0pt}{\SECBEFORE}{\SECAFTER}
+\setlist[itemize]{leftmargin=1.2em,itemsep=\ITEMSEP,topsep=1pt,parsep=0pt,partopsep=0pt}
+\newcommand{\role}[3]{\textbf{#1} -- #2 \hfill #3\par}
+% Every bullet: \bul{text}. Its last line is justified flush right when \BFILL=0pt.
+\newcommand{\bul}[1]{\item {\parfillskip=\BFILL #1\par}}
+\begin{document}
+\fontsize{\FS}{\FSL}\selectfont
+
+\begin{center}
+{\fontsize{20}{22}\selectfont\bfseries [FULL NAME]}\\[2pt]
+[CITY, STATE] $\cdot$ \href{mailto:[EMAIL]}{[EMAIL]} $\cdot$ [PHONE] $\cdot$ \href{https://[LINKEDIN URL]}{[LINKEDIN URL]} $\cdot$ \href{https://[GITHUB URL]}{[GITHUB URL]}
+\end{center}
+
+\section{Summary}
+[ROLE TITLE WORDS] ([SCHOOL], [GRAD MONTH YEAR]) with [N] industry roles, currently at [COMPANY]. [One sentence of proof points using the posting's own terms.] [One sentence on core languages, tools, and platforms.]
+
+\section{Education}
+\textbf{[UNIVERSITY]} -- [DEGREE, MAJOR] \hfill Expected [MONTH YEAR]\par
+\textbf{Relevant Coursework:} [COURSE (TITLE)], [COURSE (TITLE)], [COURSE (TITLE)]\par
+
+\section{Experience}
+\role{[COMPANY]}{[TITLE], [TEAM]}{[START] -- [END]}
+\begin{itemize}
+\bul{[Action verb] [what you built] using [tools], [result or scope stated in your profile].}
+\bul{[Action verb] [what you built] using [tools], [result or scope stated in your profile].}
+\end{itemize}
+\role{[COMPANY]}{[TITLE]}{[START] -- [END]}
+\begin{itemize}
+\bul{[Action verb] [what you built] using [tools], [result or scope stated in your profile].}
+\end{itemize}
+
+\section{Projects}
+\begin{itemize}
+\bul{\textbf{[PROJECT NAME]} ([DATES]): [What you built, the data, the model or method, and the measured result].}
+\end{itemize}
+
+\section{Technical Skills}
+\textbf{Languages:} [in the order the posting lists them]\par
+\textbf{[CATEGORY FROM POSTING]:} [tools]\par
+\textbf{[CATEGORY FROM POSTING]:} [tools]\par
+
+\section{Honors \& Certifications}
+\textbf{Honors:} [...]\par
+\textbf{Certifications:} [...] \hfill \textbf{Languages:} [...]\par
+
+\end{document}
